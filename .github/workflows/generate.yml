@@ -24,10 +24,10 @@ jobs:
       image: metanorma/metanorma:latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache Metanorma assets
-        uses: actions-mn/cache@v1
+        uses: actions-mn/cache@v2
 
       - name: Install private Fontist fonts (Futura PT)
         env:
@@ -50,7 +50,7 @@ jobs:
         run: metanorma site generate --agree-to-terms --continue-without-fonts
 
       - name: Upload compiled site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mn-site
           path: _site
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Vendor metanorma-oiml (unreleased, path source)
         run: git clone --depth 1 https://github.com/metanorma/metanorma-oiml vendor/metanorma-oiml
@@ -79,7 +79,7 @@ jobs:
           BUNDLE_GEMFILE: Gemfile.renderer
 
       - name: Download compiled site
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: mn-site
           path: _site
@@ -103,13 +103,13 @@ jobs:
         run: cp site/index.html _site/index.html
 
       - name: Checkout the shell package (the chrome SSOT)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: oimlsmart/site-shell
           path: vendor/site-shell
 
       - name: Set up Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
@@ -126,7 +126,7 @@ jobs:
         run: node vendor/site-shell/scripts/apply-chrome.mjs . _site /specs documents
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -139,11 +139,11 @@ jobs:
     needs: render
     steps:
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         # Pages deploy can take >10 min when githubstatus.com reports
         # degraded performance on Pages (it did on 2026-08-06). The
         # default timeout surfaces as a false "failure" even when the
