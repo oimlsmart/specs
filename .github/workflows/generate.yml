@@ -31,7 +31,7 @@ jobs:
 
       - name: Install private Fontist fonts (Futura PT)
         env:
-          GH_TOKEN: ${{ secrets.METANORMA_CI_PAT_TOKEN }}
+          GH_TOKEN: ${{ secrets.OIMLSMART_CI_PAT_TOKEN || secrets.METANORMA_CI_PAT_TOKEN }}
         run: |
           # Refresh the default public formulas repo first (cleartype/Cambria
           # lives there); the container's pre-built index does not include it
