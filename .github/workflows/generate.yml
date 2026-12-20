@@ -30,6 +30,9 @@ jobs:
         uses: actions-mn/cache@v2
 
       - name: Install private Fontist fonts (Futura PT)
+        # METANORMA_CI_PAT_TOKEN is expired (see #16); the fonts are optional —
+        # the site step already runs with --continue-without-fonts.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.METANORMA_CI_PAT_TOKEN }}
         run: |
