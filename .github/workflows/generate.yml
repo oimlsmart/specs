@@ -38,7 +38,7 @@ jobs:
           fontist update
           # Register the private repo under its own name so the default
           # public formulas repo stays available
-          fontist repo setup private "https://${GH_TOKEN}@github.com/metanorma/fontist-formulas-private"
+          fontist repo setup private "https://x-access-token:${GH_TOKEN}@github.com/metanorma/fontist-formulas-private"
           fontist repo update private
           fontist install "Futura PT Book" --accept-all-licenses --no-progress
           fontist install "Futura PT Demi" --accept-all-licenses --no-progress
