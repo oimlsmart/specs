@@ -1,8 +1,6 @@
-# Renderer toolchain for the site HTML (metanorma-document) and the OIML STS
-# outputs (metanorma-oiml). Kept separate from the compile Gemfile because the
-# pubid 2.0 / relaton prerelease line cannot coexist with the released
-# metanorma-cli stack (metanorma-standoc pins relaton-cli ~> 2.1.0, and
-# RubyGems never satisfies a non-prerelease requirement with a prerelease).
+# Renderer toolchain for the site HTML (metanorma document model) and the
+# OIML STS outputs (metanorma-oiml). Kept separate from the compile Gemfile
+# because it carries the unreleased metanorma-oiml (vendored path source).
 #
 # Usage:
 #   git clone --depth 1 https://github.com/metanorma/metanorma-oiml vendor/metanorma-oiml
@@ -12,18 +10,9 @@
 
 source "https://rubygems.org"
 
-# metanorma-document >= 0.5.0 ships Theme.register_themes_dir (used by
-# metanorma-oiml's HTML flavor registration) and the TermNum heading
-# markup that the parity validator matches against.
-gem "metanorma-document", ">= 0.5.0"
 # path source (not git): clone first —
 #   git clone --depth 1 https://github.com/metanorma/metanorma-oiml vendor/metanorma-oiml
 gem "metanorma-oiml", path: "vendor/metanorma-oiml"
 
-# required at load time by metanorma-document but only declared transitively
+# required at load time by metanorma/document but only declared transitively
 gem "mml"
-
-# pubid 2.0 / relaton prerelease line (explicit pre-segment requirements are
-# what allow Bundler to select prereleases)
-gem "pubid", "~> 2.0.0.pre.alpha"
-gem "relaton-bib", "2.2.0.pre.alpha.1"
